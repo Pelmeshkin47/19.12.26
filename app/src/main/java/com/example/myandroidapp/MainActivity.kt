@@ -7,10 +7,10 @@ import android.view.Gravity
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import kotlin.math.sin
-class MainActivity: AppCompatActivity() {
+class MainActivity : AppCompatActivity() {
     private var track: AudioTrack? = null
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstance)
+        super.onCreate(savedInstanceState)
         val tv = TextView(this).apply {
             text = "Нажми на экран для звука"
             textSize = 22f
@@ -19,11 +19,11 @@ class MainActivity: AppCompatActivity() {
         setContentView(tv)
         playBeep() }
     private fun playBeep() {
-        track?.stop() 
+        track?.stop()
         track?.release()
         val sampleRate = 22050
         val count = sampleRate / 4
-        val pcm = ShortArray(count) { i -> 
+        val pcm = ShortArray(count) { i ->
             val env = 1.0 - i.toDouble() / count
             (sin(2.0 * Math.PI * 660.0 * i / sampleRate) * env * Short.MAX_VALUE * 0.4)
                 .toInt().toShort() }
@@ -43,8 +43,8 @@ class MainActivity: AppCompatActivity() {
             .setTransferMode(AudioTrack.MODE_STATIC)
             .build().apply {
                 write(pcm, 0, pcm.size)
-                play()}}
-    override fun OnDestroy() {
+                play() }}
+    override fun onDestroy() {
         track?.release()
         track = null
         super.onDestroy() } }
