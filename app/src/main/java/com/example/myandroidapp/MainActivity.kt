@@ -34,7 +34,17 @@ class MainActivity: AppCompatActivity() {
                     .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                     .build())
             .setAudioFormat(
-                
-            )
-    }
-}
+                AudioFormat.Builder()
+                    .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                    .setSampleRate(sampleRate)
+                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                    .build())
+            .setBufferSizeInBytes(pcm.size * 2)
+            .setTransferMode(AudioTrack.MODE_STATIC)
+            .build().apply {
+                write(pcm, 0, pcm.size)
+                play()}}
+    override fun OnDestroy() {
+        track?.release()
+        track = null
+        super.onDestroy() } }
